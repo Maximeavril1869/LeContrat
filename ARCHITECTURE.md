@@ -63,3 +63,19 @@ Hypothèse à vérifier sur le vrai Supabase : la table `parties` accepte `jeu =
 | `lecontrat_prefs_v1` | mode, nombre d'adversaires (solo et en ligne), conseils, prénom |
 | `lecontrat_online_v1` | partie en ligne → siège de cet appareil |
 | `foyer_session_v1` | session de connexion (partagée entre les jeux) |
+
+## Identité visuelle (5, 2026-11-29)
+
+Palette « Néon » (mode sombre uniquement, iPhone et iPad Pro toujours en sombre).
+
+| Rôle | Valeur |
+|---|---|
+| Fond | #12081F |
+| Surfaces | #231238 / #2E1A4A |
+| Bordures | #3A2260 |
+| Texte | #F5EEFF |
+| Texte secondaire | #B9A6D6 |
+| Accent | #FF3EA5 |
+
+Emplacement : bloc `:root` de `index.html` (`--felt1`, `--gold`, `--cream`…).
+Polices : Avenir Next, titres Didot (système iOS, rien n'est chargé depuis le réseau).
