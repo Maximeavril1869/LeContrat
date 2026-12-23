@@ -47,3 +47,9 @@ Opérations :
 2. `APP_VERSION` 4, cache `lecontrat-v4`, scripts `?v=4`.
 3. Le réglage de barre d'état n'est lu qu'à l'installation : supprimer l'icône de l'écran d'accueil puis la rajouter depuis Safari.
 4. Tests : e2e en ligne (74) OK.
+
+## 2026-12-23 — 6 : correction du cache hors ligne
+
+1. Cause : tous les jeux partagent la même adresse GitHub Pages, donc le même espace de caches. À l'activation, `sw.js` effaçait tous les caches sauf le sien, y compris ceux des autres applications, qui ne s'ouvraient alors plus hors ligne.
+2. `sw.js` n'efface plus que les caches dont le nom commence par `lecontrat-v`.
+3. `APP_VERSION` 6, cache `lecontrat-v6`, fichiers `?v=6`.

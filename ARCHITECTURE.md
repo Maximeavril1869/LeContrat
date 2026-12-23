@@ -79,3 +79,7 @@ Palette « Néon » (mode sombre uniquement, iPhone et iPad Pro toujours en somb
 
 Emplacement : bloc `:root` de `index.html` (`--felt1`, `--gold`, `--cream`…).
 Polices : Avenir Next, titres Didot (système iOS, rien n'est chargé depuis le réseau).
+
+## Cache partagé entre applications
+
+Toutes les applications du compte partagent la même origine GitHub Pages. `sw.js` ne doit donc effacer que ses propres anciens caches (préfixe `lecontrat-v`), jamais ceux des autres.
