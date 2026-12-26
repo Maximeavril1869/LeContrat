@@ -179,6 +179,19 @@ table.sc.many{font-size:12px}table.sc.many th{font-size:11px}table.sc.many th,ta
 body{font-family:"Avenir Next","Helvetica Neue",-apple-system,system-ui,sans-serif}
 h1,h2,h3{font-family:"Didot","Iowan Old Style",Georgia,serif;letter-spacing:.03em}
 </style>
+<style>*{touch-action:manipulation}</style>
+<script>
+/* Pas de zoom au double appui (iPhone) : le second appui rapproché est annulé puis rejoué en clic. */
+(function(){var t=0,x=0,y=0,sx=0,sy=0,deux=false;
+document.addEventListener('touchstart',function(e){deux=e.touches.length>1;sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+document.addEventListener('touchend',function(e){var p=e.changedTouches[0],n=Date.now(),c=e.target,
+double=!deux&&n-t<350&&Math.abs(p.clientX-x)<40&&Math.abs(p.clientY-y)<40&&Math.abs(p.clientX-sx)<10&&Math.abs(p.clientY-sy)<10;
+t=n;x=p.clientX;y=p.clientY;
+if(!double||!e.cancelable||!c.closest||c.closest('input,textarea,select,label,a,[disabled],[contenteditable]'))return;
+e.preventDefault();
+c.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window,clientX:p.clientX,clientY:p.clientY}));
+},{passive:false});})();
+</script>
 </head>
 <body>
 <div id="app">
@@ -334,8 +347,8 @@ h1,h2,h3{font-family:"Didot","Iowan Old Style",Georgia,serif;letter-spacing:.03e
   <button class="btn gold" data-close>Retour à la partie</button>
 </div></dialog>
 
-<script src="engine.js?v=6"></script>
-<script src="en-ligne.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="engine.js?v=7"></script>
+<script src="en-ligne.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

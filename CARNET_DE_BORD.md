@@ -7,6 +7,10 @@ Journal des opérations du projet, pour pouvoir le reprendre sans rien perdre. L
 - Modes : contre l'ordinateur (hors ligne) et **en ligne** (2 humains sur 2 appareils + 0 à 3 ordinateurs), avec **plateau** optionnel (iPad en affichage seul). « On se passe l'appareil » et « face à face » supprimés.
 - Version 2. Testé en navigateur simulé uniquement ; l'en ligne et le plateau n'ont pas encore été essayés sur de vrais appareils pour ce jeu.
 
+## 2026-12-26 — 7 : plus de zoom au double appui
+
+- Correction : un double appui zoomait l’écran sur iPhone. `touch-action: manipulation` posé sur tous les éléments, et garde sur `touchend` (le second appui est rejoué en clic).
+
 ## À faire
 
 - Essayer l'en ligne sur de vrais appareils (2 téléphones) puis avec un iPad en plateau ; vérifier que le vrai Supabase accepte la ligne `jeu = 'plateau'` (les téléphones gardent la table sinon).
